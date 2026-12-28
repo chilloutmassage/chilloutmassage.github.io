@@ -362,15 +362,6 @@ window.MENU_DATA = {
     "ic": "M14 3v11a4 4 0 11-4-4M14 3c0 3 2 5 5 5"
    },
    {
-    "id": "map",
-    "label": {
-     "ar": "خرائط جوجل",
-     "en": "Google Maps"
-    },
-    "url": "https://maps.app.goo.gl/VsDed9ksEjawumQF7",
-    "ic": "M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 7a3 3 0 100 6 3 3 0 000-6z"
-   },
-   {
     "id": "wa",
     "label": {
      "ar": "واتساب",
@@ -410,6 +401,47 @@ window.MENU_DATA = {
    {
     "tel": "+201092600764",
     "show": "+20 109 260 0764"
+   }
+  ],
+  "branches": [
+   {
+    "id": "branch-nasr-city",
+    "name": {
+     "ar": "فرع عباس العقاد",
+     "en": "Abbas El-Akkad Branch"
+    },
+    "address": {
+     "ar": "1 شارع عبد الحكيم الرفاعي، المنطقة الثامنة، مدينة نصر، القاهرة.",
+     "en": "1 Abdel Hakim El-Refaai St., 8th District, Nasr City, Cairo."
+    },
+    "mapUrl": "https://maps.app.goo.gl/VsDed9ksEjawumQF7",
+    "phones": [
+     {
+      "tel": "+201123911144",
+      "show": "+20 112 391 1144"
+     },
+     {
+      "tel": "+201555550466",
+      "show": "+20 155 555 0466"
+     },
+     {
+      "tel": "+201092600764",
+      "show": "+20 109 260 0764"
+     }
+    ]
+   },
+   {
+    "id": "branch-tagamoa",
+    "name": {
+     "ar": "فرع التجمع الأول",
+     "en": "First Settlement Branch"
+    },
+    "address": {
+     "ar": "فيلا 188، البنفسج 5، أمام بوابة الرحاب 13، التجمع الأول، القاهرة الجديدة.",
+     "en": "Villa 188, El Banafseg 5, opposite Rehab Gate 13, First Settlement, New Cairo."
+    },
+    "mapUrl": "https://www.google.com/maps/place/?q=place_id:ChIJGWiFeAAZWBQRGiv-TJAL_uY",
+    "phones": []
    }
   ]
  },

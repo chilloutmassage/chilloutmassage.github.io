@@ -20,7 +20,7 @@
   .mut{color:var(--mut);font-size:13.5px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:16px;margin:14px 0}
   label{display:block;font-size:13.5px;color:var(--mut);margin:10px 0 4px}
-  input[type=text],input[type=number],input[type=password],textarea{
+  input[type=text],input[type=number],input[type=password],textarea,select{
     width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;
     color:var(--txt);padding:11px 12px;font-size:16px;font-family:inherit;outline:none}
   input:focus,textarea:focus{border-color:var(--gold)}
@@ -442,6 +442,75 @@ function renderEditor() {
     ad.items.map((it, i) => itemCard("addons", it, i, ad.items.length, { price: false })).join("") +
     `<button class="btn block" data-act="add-item" data-sec="addons">＋ إضافة جديدة</button>`);
 
+  // branches, phones & contact buttons
+  if (!d.contact) d.contact = { links: [], phones: [] };
+  if (!d.contact.branches) {
+    d.contact.branches = [{
+      id: "branch-main",
+      name: d.ui.branch || { ar: "", en: "" },
+      address: d.ui.address || { ar: "", en: "" },
+      mapUrl: "",
+      phones: d.contact.phones || [],
+    }];
+  }
+  if (!d.contact.links) d.contact.links = [];
+  const ICONS = [
+    ["موقع إلكتروني", "M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"],
+    ["فيسبوك", "M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"],
+    ["إنستجرام", "M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zM12 8a4 4 0 100 8 4 4 0 000-8zM17 7h.01"],
+    ["تيك توك", "M14 3v11a4 4 0 11-4-4M14 3c0 3 2 5 5 5"],
+    ["واتساب", "M4 20l1.5-4A8 8 0 118 18.5L4 20zM9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2-1.5 1.5z"],
+    ["خرائط / موقع", "M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 7a3 3 0 100 6 3 3 0 000-6z"],
+    ["تليفون", "M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"],
+    ["لينكدإن", "M6 9v9M6 5v.01M11 18v-9M11 12a3 3 0 016 0v6"],
+    ["يوتيوب", "M4 7a3 3 0 013-3h10a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3zM10 9l5 3-5 3z"],
+    ["تطبيق / تشغيل", "M5 3l14 9-14 9V3zM5 3l9 9M5 21l9-9"],
+    ["رابط عام", "M10 14a4 4 0 005.7 0l3-3a4 4 0 10-5.7-5.7L11.5 7M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 105.7 5.7L12.5 17"],
+  ];
+  window.__coIcons = ICONS;
+  let contactBody = `<p class="mut">الفروع وأرقامها وأزرار التواصل اللي بتظهر تحت في المنيو وصفحة العروض. تقدر تعدّل أي حاجة وتضيف فرع أو رقم أو زرار جديد.</p>`;
+  d.contact.branches.forEach((b, bi) => {
+    const bs = "contact.branches." + bi;
+    if (!b.phones) b.phones = [];
+    contactBody += `<div class="item">
+      <div class="grid2">
+        <div><label>اسم الفرع (عربي)</label><input type="text" data-path="${bs}.name.ar" value="${escA(b.name && b.name.ar)}"></div>
+        <div><label>اسم الفرع (English)</label><input type="text" dir="ltr" data-path="${bs}.name.en" value="${escA(b.name && b.name.en)}"></div>
+        <div><label>العنوان (عربي)</label><textarea data-path="${bs}.address.ar">${escA(b.address && b.address.ar)}</textarea></div>
+        <div><label>العنوان (English)</label><textarea dir="ltr" data-path="${bs}.address.en">${escA(b.address && b.address.en)}</textarea></div>
+      </div>
+      <label>رابط الخريطة (اختياري — بيظهر كزرار «الموقع على الخريطة»)</label>
+      <input type="text" dir="ltr" data-path="${bs}.mapUrl" value="${escA(b.mapUrl)}" placeholder="https://maps.app.goo.gl/...">
+      <label style="margin-top:14px">أرقام تليفون الفرع</label>
+      ${b.phones.map((p, pi) => `<div class="grid2" style="align-items:end">
+        <div><label>الرقم زي ما يظهر</label><input type="text" dir="ltr" data-path="${bs}.phones.${pi}.show" value="${escA(p.show)}" placeholder="+20 1xx xxx xxxx"></div>
+        <div><label>الرقم للاتصال (بكود الدولة)</label><input type="text" dir="ltr" data-path="${bs}.phones.${pi}.tel" value="${escA(p.tel)}" placeholder="+201xxxxxxxxx"></div>
+      </div>
+      <div class="itemtools"><span class="sp"></span><button class="btn small danger" data-act="del-phone" data-bi="${bi}" data-pi="${pi}">حذف الرقم</button></div>`).join("")}
+      <button class="btn block" data-act="add-phone" data-bi="${bi}">＋ إضافة رقم للفرع</button>
+      ${toolsHtml("contact.branches", bi, d.contact.branches.length)}
+    </div>`;
+  });
+  contactBody += `<button class="btn block" data-act="add-branch">＋ إضافة فرع جديد</button>`;
+  contactBody += `<label style="margin-top:20px">أزرار التواصل والسوشيال</label>`;
+  d.contact.links.forEach((k, ki) => {
+    const ks = "contact.links." + ki;
+    const iconOpts = ICONS.map((ic, ii) => `<option value="${ii}" ${ic[1] === k.ic ? "selected" : ""}>${ic[0]}</option>`).join("");
+    contactBody += `<div class="item">
+      <div class="grid2">
+        <div><label>اسم الزرار (عربي)</label><input type="text" data-path="${ks}.label.ar" value="${escA(k.label && k.label.ar)}"></div>
+        <div><label>اسم الزرار (English)</label><input type="text" dir="ltr" data-path="${ks}.label.en" value="${escA(k.label && k.label.en)}"></div>
+      </div>
+      <label>الرابط اللي الزرار بيفتحه</label>
+      <input type="text" dir="ltr" data-path="${ks}.url" value="${escA(k.url)}" placeholder="https://...">
+      <label>أيقونة الزرار</label>
+      <select data-icon data-ki="${ki}">${iconOpts}</select>
+      ${toolsHtml("contact.links", ki, d.contact.links.length)}
+    </div>`;
+  });
+  contactBody += `<button class="btn block" data-act="add-link">＋ إضافة زرار جديد</button>`;
+  h += sectionHtml("contact", "الفروع وأزرار التواصل", d.contact.branches.length + " فروع · " + d.contact.links.length + " أزرار", contactBody);
+
   // offers (separate page with dropdown groups, managed from here)
   if (!d.offers) d.offers = { title: { ar: "العروض", en: "Offers" }, groups: [] };
   if (!d.offers.groups) {
@@ -483,6 +552,18 @@ function normalizeData(d) {
   }
   if (d.offers && d.offers.groups) for (const g of d.offers.groups) for (const it of g.items) {
     if (it.desc && !it.desc.ar && !it.desc.en) delete it.desc;
+  }
+  if (d.contact && d.contact.branches && d.contact.branches.length) {
+    // keep legacy fields in sync with the first branch
+    d.contact.phones = d.contact.branches[0].phones || [];
+    if (d.ui) { d.ui.branch = d.contact.branches[0].name; d.ui.address = d.contact.branches[0].address; }
+    for (const b of d.contact.branches) {
+      b.phones = (b.phones || []).filter((p) => (p.tel || "").trim() || (p.show || "").trim());
+      for (const p of b.phones) { if (!p.show) p.show = p.tel; if (!p.tel) p.tel = p.show.replace(/[^+\d]/g, ""); }
+    }
+  }
+  if (d.contact && d.contact.links) {
+    d.contact.links = d.contact.links.filter((k) => (k.url || "").trim());
   }
 }
 
@@ -566,9 +647,41 @@ $("ed-sections").addEventListener("click", (e) => {
     openSecs.add("offers");
     markDirty(); renderEditor(); return;
   }
-  const arr = sec === "rows" ? d.massage.rows : getPath(d, sec + ".items");
+  if (act === "add-branch") {
+    if (!d.contact.branches) d.contact.branches = [];
+    d.contact.branches.push({ id: uniqueId(d, "branch-new"), name: { ar: "", en: "" }, address: { ar: "", en: "" }, mapUrl: "", phones: [] });
+    openSecs.add("contact");
+    markDirty(); renderEditor(); return;
+  }
+  if (act === "add-phone") {
+    const b = d.contact.branches[Number(btn.dataset.bi)];
+    if (!b.phones) b.phones = [];
+    b.phones.push({ tel: "", show: "" });
+    openSecs.add("contact");
+    markDirty(); renderEditor(); return;
+  }
+  if (act === "del-phone") {
+    const b = d.contact.branches[Number(btn.dataset.bi)];
+    const p = b.phones[Number(btn.dataset.pi)];
+    if (!confirm("حذف الرقم «" + (p.show || p.tel || "") + "»؟")) return;
+    b.phones.splice(Number(btn.dataset.pi), 1);
+    openSecs.add("contact");
+    markDirty(); renderEditor(); return;
+  }
+  if (act === "add-link") {
+    if (!d.contact.links) d.contact.links = [];
+    d.contact.links.push({ id: uniqueId(d, "link-new"), label: { ar: "", en: "" }, url: "", ic: (window.__coIcons || [])[10][1] });
+    openSecs.add("contact");
+    markDirty(); renderEditor(); return;
+  }
+  const arr = sec === "rows" ? d.massage.rows
+    : (sec && sec.indexOf("contact.") === 0) ? getPath(d, sec)
+    : getPath(d, sec + ".items");
   if (act === "del") {
-    const nm = sec === "rows" ? "مدة " + arr[idx].min + " دقيقة" : ((arr[idx].name && arr[idx].name.ar) || "الخدمة");
+    const nm = sec === "rows" ? "مدة " + arr[idx].min + " دقيقة"
+      : sec === "contact.branches" ? ("فرع «" + ((arr[idx].name && arr[idx].name.ar) || "") + "» وكل أرقامه")
+      : sec === "contact.links" ? ("زرار «" + ((arr[idx].label && arr[idx].label.ar) || "") + "»")
+      : ((arr[idx].name && arr[idx].name.ar) || "الخدمة");
     if (!confirm("متأكد تحذف «" + nm + "»؟ الحذف بيتنشر على الموقع لما تدوس نشر.")) return;
     arr.splice(idx, 1);
   } else if (act === "up" && idx > 0) {
@@ -589,6 +702,13 @@ $("ed-sections").addEventListener("click", (e) => {
 });
 
 $("ed-sections").addEventListener("change", (e) => {
+  const ic = e.target.closest("select[data-icon]");
+  if (ic) {
+    const icons = window.__coIcons || [];
+    const picked = icons[Number(ic.value)];
+    if (picked) state.data.contact.links[Number(ic.dataset.ki)].ic = picked[1];
+    markDirty(); return;
+  }
   const mv = e.target.closest("select[data-move]");
   if (!mv || !mv.value) return;
   const from = getPath(state.data, mv.dataset.sec + ".items");

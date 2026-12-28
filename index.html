@@ -70,6 +70,11 @@ footer h2{color:var(--ivory);font-size:28px}
 footer .sh{border-color:var(--cop)}
 .eyebrow{font:500 12px 'Jost',sans-serif;letter-spacing:.22em;color:var(--cop);margin-bottom:6px}
 footer .adr{font-size:15px;color:#d8d0bd}
+.branch{margin:0 0 18px;padding:14px;border:1px solid #34476e;border-radius:3px}
+.branch .adr{margin:0}
+.branch .tels{margin-top:10px}
+.mapbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;color:var(--ivory);text-decoration:none;padding:8px 14px;border:1px solid #34476e;border-radius:3px;font-size:14px}
+.mapbtn svg{width:18px;height:18px;stroke:var(--cop);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0;padding:0;list-style:none}
 .links a{display:flex;align-items:center;gap:10px;color:var(--ivory);text-decoration:none;padding:9px 10px;border:1px solid #34476e;border-radius:3px;font-size:14px;min-width:0}
 .links svg{flex:none;width:22px;height:22px;stroke:var(--cop);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -151,11 +156,17 @@ function render() {
     `<p class="sm">${esc(t(D.addons.note2))}</p></section>`;
   document.getElementById("app").innerHTML = h;
   const c = D.contact;
+  const telBtn = p => `<a href="tel:${esc(p.tel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>${esc(p.show || p.tel)}</span></a>`;
+  const branches = (c.branches && c.branches.length) ? c.branches
+    : [{ name: u.branch, address: u.address, phones: c.phones || [] }];
+  const branchHtml = branches.map(b => `<div class="branch">
+    <div class="adr"><strong>${esc(t(b.name))}</strong>${b.address && t(b.address) ? `<br>${esc(t(b.address))}` : ""}</div>
+    ${(b.phones && b.phones.length) ? `<div class="tels">${b.phones.map(telBtn).join("")}</div>` : ""}
+    ${b.mapUrl ? `<a class="mapbtn" href="${esc(b.mapUrl)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 7a3 3 0 100 6 3 3 0 000-6z"/></svg><span>${L === "ar" ? "الموقع على الخريطة" : "View on Map"}</span></a>` : ""}
+  </div>`).join("");
   document.getElementById("contact").innerHTML = `<div class="eyebrow">CHILLOUT MASSAGE</div><div class="sh"><h2>${esc(t(u.contact))}</h2></div>
-    <div class="adr"><strong>${esc(t(u.branch))}</strong><br>${esc(t(u.address))}</div>
-    <ul class="links">${c.links.map(k => `<li><a href="${k.url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${k.ic}"/></svg><span>${esc(t(k.label))}</span></a></li>`).join("")}</ul>
-    <div class="sm" style="color:#9aa5bb">${esc(t(u.more))}</div>
-    <div class="tels">${c.phones.map(p => `<a href="tel:${p.tel}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>${p.show}</span></a>`).join("")}</div>
+    ${branchHtml}
+    <ul class="links">${c.links.map(k => `<li><a href="${esc(k.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${k.ic}"/></svg><span>${esc(t(k.label))}</span></a></li>`).join("")}</ul>
     <p class="fine">${esc(t(u.fine))}</p>`;
 }
 document.getElementById("lang").addEventListener("click", () => {
