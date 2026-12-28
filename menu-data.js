@@ -449,7 +449,7 @@ window.MENU_DATA = {
      "ar": "فيلا 188، البنفسج 5، أمام بوابة الرحاب 13، التجمع الأول، القاهرة الجديدة.",
      "en": "Villa 188, El Banafseg 5, opposite Rehab Gate 13, First Settlement, New Cairo."
     },
-    "mapUrl": "https://www.google.com/maps/place/?q=place_id:ChIJGWiFeAAZWBQRGiv-TJAL_uY",
+    "mapUrl": "https://maps.app.goo.gl/ji6yVaQwM5wkvtGY8",
     "phones": [
      {
       "tel": "+201018105247",
