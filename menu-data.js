@@ -362,15 +362,6 @@ window.MENU_DATA = {
     "ic": "M14 3v11a4 4 0 11-4-4M14 3c0 3 2 5 5 5"
    },
    {
-    "id": "link-new",
-    "label": {
-     "ar": "واتساب",
-     "en": "WhatsApp"
-    },
-    "url": "https://wa.me/201111128442",
-    "ic": "M4 20l1.5-4A8 8 0 118 18.5L4 20zM9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2-1.5 1.5z"
-   },
-   {
     "id": "wa",
     "label": {
      "ar": "واتساب",
@@ -450,12 +441,7 @@ window.MENU_DATA = {
      "en": "Villa 188, El Banafseg 5, opposite Rehab Gate 13, First Settlement, New Cairo."
     },
     "mapUrl": "https://maps.app.goo.gl/ji6yVaQwM5wkvtGY8",
-    "phones": [
-     {
-      "tel": "+201018105247",
-      "show": "+201111128442"
-     }
-    ]
+    "phones": []
    }
   ]
  },
